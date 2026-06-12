@@ -1,0 +1,183 @@
+
+/* ---------------------------------------------------
+   1. Réinitialisation globale & Typographie
+--------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fafbfc;
+    color: #4a4a4a; /* Gris foncé pour le texte général */
+}
+
+/* ---------------------------------------------------
+   2. Conteneur principal (Layout Flexbox)
+--------------------------------------------------- */
+.main-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 80vh;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px;
+}
+
+/* ---------------------------------------------------
+   3. Section Gauche - Formulaire
+--------------------------------------------------- */
+.form-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #2b2b2b;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #8a8a8a; /* Gris intermédiaire */
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+/* Champs de saisie (Inputs) style épuré */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.75rem;
+    color: #9b9b9b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* Bordure inférieure uniquement (sans contour complet) */
+.input-group input,
+.input-group select {
+    border: none;
+    border-bottom: 1.5px solid #e0e0e0;
+    padding: 8px 0;
+    font-size: 1rem;
+    color: #333333;
+    background: transparent;
+    outline: none;
+    transition: border-color 0.3s ease, color 0.3s ease;
+    width: 100%;
+}
+
+/* Changement de couleur (Bleu cyan clair au clic/focus) */
+.input-group input:focus,
+.input-group select:focus {
+    border-bottom: 1.5px solid #4ca1af;
+    color: #4ca1af;
+}
+
+/* Case à cocher */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    font-size: 0.85rem;
+    color: #8a8a8a;
+}
+
+.checkbox-container a {
+    color: #4ca1af; /* Bleu clair pour les liens */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkbox-container a:hover {
+    text-decoration: underline;
+}
+
+/* Bouton style Pilule */
+.submit-btn {
+    background-color: #52b3c1; /* Bleu clair / Cyan doux */
+    color: #ffffff;
+    border: none;
+    padding: 14px 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 50px; /* Forme arrondie type pilule */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(82, 179, 193, 0.2); /* Ombre subtile */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #3f9ba8;
+    transform: translateY(-1px);
+}
+
+
+   /* ---------------------------------------------------
+   4. Section Droite - Image d'illustration (Correction)
+--------------------------------------------------- */
+.image-section {
+    flex: 1;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    max-height: 100%;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Force l'image à se recadrer proprement sans pousser le texte */
+    display: block;
+}
+
+
+
+/* ---------------------------------------------------
+   5. Réactivité (Responsive Design pour mobiles/tablettes)
+--------------------------------------------------- */
+@media (max-width: 850px) {
+    .main-container {
+        flex-direction: column;
+        min-height: auto;
+        margin: 10px;
+    }
+
+    .image-section {
+        display: none; /* Cache l'illustration sur les petits écrans */
+    }
+
+    .form-section {
+        padding: 40px 20px;
+    }
+}
